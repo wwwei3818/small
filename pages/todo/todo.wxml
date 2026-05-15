@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="header">
+    <text class="title">待办清单</text>
+    <view class="add-btn" bindtap="openAddModal">+</view>
+  </view>
+
+  <view class="filter-tabs">
+    <view
+      class="filter-tab {{filter === 'all' ? 'active' : ''}}"
+      bindtap="setFilter"
+      data-filter="all"
+    >
+      全部
+    </view>
+    <view
+      class="filter-tab {{filter === 'active' ? 'active' : ''}}"
+      bindtap="setFilter"
+      data-filter="active"
+    >
+      待完成
+    </view>
+    <view
+      class="filter-tab {{filter === 'completed' ? 'active' : ''}}"
+      bindtap="setFilter"
+      data-filter="completed"
+    >
+      已完成
+    </view>
+  </view>
+
+  <view class="todo-list">
+    <view
+      wx:for="{{filteredTodos}}"
+      wx:key="id"
+      class="todo-item"
+    >
+      <view
+        class="checkbox {{item.completed ? 'checked' : ''}}"
+        bindtap="toggleTodo"
+        data-id="{{item.id}}"
+      >
+        <text wx:if="{{item.completed}}">✓</text>
+      </view>
+      <view class="todo-content">
+        <text class="todo-text {{item.completed ? 'completed' : ''}}">{{item.text}}</text>
+        <text class="todo-time">{{item.createdAt}}</text>
+      </view>
+      <view class="delete-btn" bindtap="deleteTodo" data-id="{{item.id}}">
+        <text>×</text>
+      </view>
+    </view>
+
+    <view wx:if="{{filteredTodos.length === 0}}" class="empty-state">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无待办事项</text>
+      <text class="empty-hint">点击右上角添加新任务</text>
+    </view>
+  </view>
+
+  <view wx:if="{{completedCount > 0}}" class="footer">
+    <text class="completed-count">已完成 {{completedCount}} / {{todos.length}}</text>
+    <view class="clear-btn" bindtap="clearCompleted">清除已完成</view>
+  </view>
+
+  <view wx:if="{{showAddModal}}" class="modal-overlay" bindtap="closeAddModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <text class="modal-title">添加待办</text>
+      <input
+        class="modal-input"
+        placeholder="输入待办内容..."
+        value="{{newTodo}}"
+        bindinput="handleInput"
+        focus
+      />
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="closeAddModal">取消</view>
+        <view class="modal-btn confirm" bindtap="addTodo">确定</view>
+      </view>
+    </view>
+  </view>
+</view>

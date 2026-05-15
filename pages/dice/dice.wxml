@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">‹</view>
+    <text class="title">🎲 摇骰子</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <view class="content">
+    <view class="dice-count-section">
+      <text class="section-title">选择骰子数量</text>
+      <view class="count-options">
+        <view 
+          wx:for="{{diceCounts}}" 
+          wx:key="*this"
+          class="count-option {{diceCount === item ? 'active' : ''}}"
+          bindtap="setDiceCount"
+          data-count="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="dice-container">
+      <view 
+        wx:for="{{diceResults}}" 
+        wx:key="id"
+        class="dice-item {{item.isAnimating ? 'rolling' : ''}}"
+      >
+        <view class="dice-face dice-{{item.value}}">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{total > 0}}" class="total-section">
+      <text class="total-label">总点数</text>
+      <text class="total-value">{{total}}</text>
+    </view>
+
+    <view class="actions">
+      <view class="btn primary" bindtap="rollDice" wx:if="{{!isRolling}}">
+        🎲 摇骰子
+      </view>
+      <view class="btn loading" wx:else>
+        <view class="loading-icon"></view>
+        投掷中...
+      </view>
+      <view class="btn secondary" bindtap="clearResults" wx:if="{{diceResults.length > 0}}">
+        清除
+      </view>
+    </view>
+  </view>
+</view>

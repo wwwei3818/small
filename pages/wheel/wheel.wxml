@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">‹</view>
+    <text class="title">🎰 幸运转盘</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <view class="content">
+    <view class="wheel-container">
+      <view class="wheel-wrapper">
+        <view 
+          class="wheel {{isSpinning ? 'spinning' : ''}}"
+          style="transform: rotate({{rotation}}deg);"
+        >
+          <view 
+            wx:for="{{prizes}}" 
+            wx:key="id"
+            class="wheel-segment"
+            style="background: {{item.color}};"
+          >
+            <text class="segment-text">{{item.name}}</text>
+          </view>
+          <view class="wheel-center">
+            <view class="wheel-center-inner"></view>
+          </view>
+        </view>
+        <view class="wheel-pointer"></view>
+      </view>
+    </view>
+
+    <view wx:if="{{showResult && result}}" class="result-section">
+      <view class="result-badge">🎉 恭喜中奖 🎉</view>
+      <view class="result-prize" style="color: {{result.color}};">{{result.name}}</view>
+    </view>
+
+    <view class="prize-list">
+      <view wx:for="{{prizes}}" wx:key="id" class="prize-item">
+        <view class="prize-color" style="background: {{item.color}};"></view>
+        <text class="prize-name">{{item.name}}</text>
+        <text class="prize-prob">{{item.probText}}</text>
+      </view>
+    </view>
+
+    <view class="actions">
+      <view class="btn primary" bindtap="spinWheel" wx:if="{{!isSpinning}}">
+        🎰 转动转盘
+      </view>
+      <view class="btn loading" wx:else>
+        <view class="loading-icon"></view>
+        转动中...
+      </view>
+      <view class="btn secondary" bindtap="resetWheel">
+        重置
+      </view>
+    </view>
+  </view>
+</view>

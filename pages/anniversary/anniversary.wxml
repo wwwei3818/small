@@ -1,0 +1,78 @@
+<view class="container">
+  <view class="header">
+    <text class="title">纪念日</text>
+    <view class="add-btn" bindtap="openAddModal">+</view>
+  </view>
+
+  <view class="anniversary-list">
+    <view
+      wx:for="{{anniversaries}}"
+      wx:key="id"
+      class="anniversary-item"
+    >
+      <view class="anniversary-icon">
+        <text wx:if="{{item.type === 'birthday'}}">🎂</text>
+        <text wx:elif="{{item.type === 'wedding'}}">💍</text>
+        <text wx:else>⭐</text>
+      </view>
+      <view class="anniversary-content">
+        <text class="anniversary-title">{{item.title}}</text>
+        <text class="anniversary-date">{{item.date}}</text>
+        <text class="anniversary-days">{{item.daysText}}</text>
+      </view>
+      <view class="delete-btn" bindtap="deleteAnniversary" data-id="{{item.id}}">
+        <text>×</text>
+      </view>
+    </view>
+
+    <view wx:if="{{anniversaries.length === 0}}" class="empty-state">
+      <text class="empty-icon">🎉</text>
+      <text class="empty-text">暂无纪念日</text>
+      <text class="empty-hint">点击右上角添加新纪念日</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showAddModal}}" class="modal-overlay" bindtap="closeAddModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <text class="modal-title">添加纪念日</text>
+
+      <view class="form-item">
+        <text class="form-label">名称</text>
+        <input
+          class="form-input"
+          placeholder="输入名称..."
+          value="{{newAnniversary.title}}"
+          bindinput="handleInput"
+          data-field="title"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">日期</text>
+        <picker mode="date" value="{{newAnniversary.date}}" bindchange="onDateChange">
+          <view class="form-input picker">{{newAnniversary.date || '选择日期'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">类型</text>
+        <view class="type-options">
+          <view
+            wx:for="{{typeOptions}}"
+            wx:key="value"
+            class="type-option {{newAnniversary.type === item.value ? 'active' : ''}}"
+            bindtap="selectType"
+            data-value="{{item.value}}"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="closeAddModal">取消</view>
+        <view class="modal-btn confirm" bindtap="addAnniversary">确定</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,332 @@
+<view class="calc-page">
+  <view class="calc-header">
+    <view class="header-row">
+      <view wx:if="{{viewMode !== 'tools'}}" class="back-btn" bindtap="backToTools">
+        <text class="back-arrow">‹</text>
+        <text class="back-text">返回</text>
+      </view>
+      <view wx:else class="header-title">
+        <text class="title-icon">🧮</text>
+        <text class="title-text">工具箱</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{viewMode === 'tools'}}" class="tools-grid">
+    <view class="tools-scroll">
+      <view class="tool-card" wx:for="{{tools}}" wx:key="id" bindtap="openTool" data-id="{{item.id}}">
+        <view class="tool-icon-wrap" style="background: {{item.color}}20;">
+          <text class="tool-icon">{{item.icon}}</text>
+        </view>
+        <view class="tool-info">
+          <text class="tool-name">{{item.name}}</text>
+          <text class="tool-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{viewMode === 'calc'}}" class="calc-container">
+    <view class="display-area">
+      <view class="history-text" wx:if="{{history}}">{{history}}</view>
+      <view class="current-text {{display.length > 12 ? 'xsmall' : display.length > 8 ? 'small' : ''}}">{{display}}</view>
+    </view>
+    <view wx:if="{{showHistory}}" class="history-panel">
+      <view class="history-title"><text>历史记录</text><text class="history-clear" bindtap="clearHistory">清空</text></view>
+      <scroll-view scroll-y class="history-scroll">
+        <view class="history-item" wx:for="{{historyList}}" wx:key="index">
+          <text class="history-expr">{{item.expr}}</text>
+          <text class="history-result">= {{item.result}}</text>
+        </view>
+        <view wx:if="{{historyList.length === 0}}" class="history-empty">暂无历史记录</view>
+      </scroll-view>
+    </view>
+    <view wx:if="{{showSci}}" class="sci-panel">
+      <view class="sci-row">
+        <button class="sci-btn" bindtap="inputSci" data-fn="sin">sin</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="cos">cos</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="tan">tan</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="ln">ln</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="log">log</button>
+      </view>
+      <view class="sci-row">
+        <button class="sci-btn" bindtap="inputSci" data-fn="asin">sin⁻¹</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="acos">cos⁻¹</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="atan">tan⁻¹</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="sqrt">√</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="cbrt">∛</button>
+      </view>
+      <view class="sci-row">
+        <button class="sci-btn" bindtap="inputSci" data-fn="pow2">x²</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="pow3">x³</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="powY">xʸ</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="inv">1/x</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="fact">n!</button>
+      </view>
+      <view class="sci-row">
+        <button class="sci-btn" bindtap="inputConstant" data-const="pi">π</button>
+        <button class="sci-btn" bindtap="inputConstant" data-const="e">e</button>
+        <button class="sci-btn" bindtap="toggleDeg">{{isDeg ? 'DEG' : 'RAD'}}</button>
+        <button class="sci-btn" bindtap="inputSci" data-fn="exp">EXP</button>
+        <button class="sci-btn" bindtap="inputParen" data-type="(">(</button>
+        <button class="sci-btn" bindtap="inputParen" data-type=")">)</button>
+      </view>
+    </view>
+    <view class="btn-grid">
+      <view class="btn-row">
+        <button class="calc-btn func-btn {{showHistory ? 'active' : ''}}" bindtap="toggleHistory"><text class="btn-icon">🕐</text></button>
+        <button class="calc-btn func-btn {{showSci ? 'active' : ''}}" bindtap="toggleSci">f(x)</button>
+        <button class="calc-btn func-btn" bindtap="inputPercent">%</button>
+        <button class="calc-btn op-btn" bindtap="inputOperator" data-op="÷">÷</button>
+      </view>
+      <view class="btn-row">
+        <button class="calc-btn num-btn" bindtap="inputNumber" data-num="7">7</button>
+        <button class="calc-btn num-btn" bindtap="inputNumber" data-num="8">8</button>
+        <button class="calc-btn num-btn" bindtap="inputNumber" data-num="9">9</button>
+        <button class="calc-btn op-btn" bindtap="inputOperator" data-op="×">×</button>
+      </view>
+      <view class="btn-row">
+        <button class="calc-btn num-btn" bindtap="inputNumber" data-num="4">4</button>
+        <button class="calc-btn num-btn" bindtap="inputNumber" data-num="5">5</button>
+        <button class="calc-btn num-btn" bindtap="inputNumber" data-num="6">6</button>
+        <button class="calc-btn op-btn" bindtap="inputOperator" data-op="-">−</button>
+      </view>
+      <view class="btn-row">
+        <button class="calc-btn num-btn" bindtap="inputNumber" data-num="1">1</button>
+        <button class="calc-btn num-btn" bindtap="inputNumber" data-num="2">2</button>
+        <button class="calc-btn num-btn" bindtap="inputNumber" data-num="3">3</button>
+        <button class="calc-btn op-btn" bindtap="inputOperator" data-op="+">+</button>
+      </view>
+      <view class="btn-row">
+        <button class="calc-btn num-btn zero-btn" bindtap="inputNumber" data-num="0">0</button>
+        <button class="calc-btn num-btn" bindtap="inputDot">.</button>
+        <button class="calc-btn eq-btn" bindtap="calculate">=</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 汇率转换 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'exchange'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #81b29a;"><text class="tool-h-icon">💱</text><text class="tool-h-title">汇率转换</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">金额</text><input class="tool-input" type="digit" placeholder="输入金额" value="{{exchangeInput}}" bindinput="onExchangeInput"/></view>
+      <view class="picker-row">
+        <view class="picker-wrap"><text class="picker-label">从</text><picker class="tool-picker" range="{{currencies}}" range-key="name" value="{{exchangeFromIdx}}" bindchange="onExchangeFromChange"><view class="picker-value">{{currencies[exchangeFromIdx].name}}</view></picker></view>
+        <view class="swap-btn" bindtap="swapExchange"><text class="swap-icon">⇄</text></view>
+        <view class="picker-wrap"><text class="picker-label">到</text><picker class="tool-picker" range="{{currencies}}" range-key="name" value="{{exchangeToIdx}}" bindchange="onExchangeToChange"><view class="picker-value">{{currencies[exchangeToIdx].name}}</view></picker></view>
+      </view>
+      <button class="calc-action-btn" style="background: #81b29a;" bindtap="calcExchange">转换</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+      <view class="note-text">* 汇率为参考值，实际以银行为准</view>
+    </view>
+  </view>
+
+  <!-- 长度转换 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'length'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #e07a5f;"><text class="tool-h-icon">📏</text><text class="tool-h-title">长度转换</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">数值</text><input class="tool-input" type="digit" placeholder="输入数值" value="{{lengthInput}}" bindinput="onLengthInput"/></view>
+      <view class="picker-row">
+        <view class="picker-wrap"><text class="picker-label">从</text><picker class="tool-picker" range="{{lengthUnits}}" range-key="name" value="{{lengthFromIdx}}" bindchange="onLengthFromChange"><view class="picker-value">{{lengthUnits[lengthFromIdx].name}}</view></picker></view>
+        <view class="swap-btn" bindtap="swapLength"><text class="swap-icon">⇄</text></view>
+        <view class="picker-wrap"><text class="picker-label">到</text><picker class="tool-picker" range="{{lengthUnits}}" range-key="name" value="{{lengthToIdx}}" bindchange="onLengthToChange"><view class="picker-value">{{lengthUnits[lengthToIdx].name}}</view></picker></view>
+      </view>
+      <button class="calc-action-btn" style="background: #e07a5f;" bindtap="calcLength">转换</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+    </view>
+  </view>
+
+  <!-- 重量转换 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'weight'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #f2cc8f;"><text class="tool-h-icon">⚖️</text><text class="tool-h-title">重量转换</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">数值</text><input class="tool-input" type="digit" placeholder="输入数值" value="{{weightInput}}" bindinput="onWeightInput"/></view>
+      <view class="picker-row">
+        <view class="picker-wrap"><text class="picker-label">从</text><picker class="tool-picker" range="{{weightUnits}}" range-key="name" value="{{weightFromIdx}}" bindchange="onWeightFromChange"><view class="picker-value">{{weightUnits[weightFromIdx].name}}</view></picker></view>
+        <view class="swap-btn" bindtap="swapWeight"><text class="swap-icon">⇄</text></view>
+        <view class="picker-wrap"><text class="picker-label">到</text><picker class="tool-picker" range="{{weightUnits}}" range-key="name" value="{{weightToIdx}}" bindchange="onWeightToChange"><view class="picker-value">{{weightUnits[weightToIdx].name}}</view></picker></view>
+      </view>
+      <button class="calc-action-btn" style="background: #f2cc8f;" bindtap="calcWeight">转换</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+    </view>
+  </view>
+
+  <!-- 面积转换 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'area'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #3d405b;"><text class="tool-h-icon">📐</text><text class="tool-h-title">面积转换</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">数值</text><input class="tool-input" type="digit" placeholder="输入数值" value="{{areaInput}}" bindinput="onAreaInput"/></view>
+      <view class="picker-row">
+        <view class="picker-wrap"><text class="picker-label">从</text><picker class="tool-picker" range="{{areaUnits}}" range-key="name" value="{{areaFromIdx}}" bindchange="onAreaFromChange"><view class="picker-value">{{areaUnits[areaFromIdx].name}}</view></picker></view>
+        <view class="swap-btn" bindtap="swapArea"><text class="swap-icon">⇄</text></view>
+        <view class="picker-wrap"><text class="picker-label">到</text><picker class="tool-picker" range="{{areaUnits}}" range-key="name" value="{{areaToIdx}}" bindchange="onAreaToChange"><view class="picker-value">{{areaUnits[areaToIdx].name}}</view></picker></view>
+      </view>
+      <button class="calc-action-btn" style="background: #3d405b;" bindtap="calcArea">转换</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+    </view>
+  </view>
+
+  <!-- 体积转换 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'volume'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #81b29a;"><text class="tool-h-icon">🧪</text><text class="tool-h-title">体积转换</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">数值</text><input class="tool-input" type="digit" placeholder="输入数值" value="{{volumeInput}}" bindinput="onVolumeInput"/></view>
+      <view class="picker-row">
+        <view class="picker-wrap"><text class="picker-label">从</text><picker class="tool-picker" range="{{volumeUnits}}" range-key="name" value="{{volumeFromIdx}}" bindchange="onVolumeFromChange"><view class="picker-value">{{volumeUnits[volumeFromIdx].name}}</view></picker></view>
+        <view class="swap-btn" bindtap="swapVolume"><text class="swap-icon">⇄</text></view>
+        <view class="picker-wrap"><text class="picker-label">到</text><picker class="tool-picker" range="{{volumeUnits}}" range-key="name" value="{{volumeToIdx}}" bindchange="onVolumeToChange"><view class="picker-value">{{volumeUnits[volumeToIdx].name}}</view></picker></view>
+      </view>
+      <button class="calc-action-btn" style="background: #81b29a;" bindtap="calcVolume">转换</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+    </view>
+  </view>
+
+  <!-- 温度转换 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'temperature'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #e07a5f;"><text class="tool-h-icon">🌡️</text><text class="tool-h-title">温度转换</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">数值</text><input class="tool-input" type="digit" placeholder="输入温度" value="{{tempInput}}" bindinput="onTempInput"/></view>
+      <view class="picker-row">
+        <view class="picker-wrap"><text class="picker-label">从</text><picker class="tool-picker" range="{{tempUnits}}" range-key="name" value="{{tempFromIdx}}" bindchange="onTempFromChange"><view class="picker-value">{{tempUnits[tempFromIdx].name}}</view></picker></view>
+        <view class="swap-btn" bindtap="swapTemp"><text class="swap-icon">⇄</text></view>
+        <view class="picker-wrap"><text class="picker-label">到</text><picker class="tool-picker" range="{{tempUnits}}" range-key="name" value="{{tempToIdx}}" bindchange="onTempToChange"><view class="picker-value">{{tempUnits[tempToIdx].name}}</view></picker></view>
+      </view>
+      <button class="calc-action-btn" style="background: #e07a5f;" bindtap="calcTemp">转换</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+    </view>
+  </view>
+
+  <!-- 速度转换 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'speed'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #7eb8da;"><text class="tool-h-icon">⚡</text><text class="tool-h-title">速度转换</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">数值</text><input class="tool-input" type="digit" placeholder="输入数值" value="{{speedInput}}" bindinput="onSpeedInput"/></view>
+      <view class="picker-row">
+        <view class="picker-wrap"><text class="picker-label">从</text><picker class="tool-picker" range="{{speedUnits}}" range-key="name" value="{{speedFromIdx}}" bindchange="onSpeedFromChange"><view class="picker-value">{{speedUnits[speedFromIdx].name}}</view></picker></view>
+        <view class="swap-btn" bindtap="swapSpeed"><text class="swap-icon">⇄</text></view>
+        <view class="picker-wrap"><text class="picker-label">到</text><picker class="tool-picker" range="{{speedUnits}}" range-key="name" value="{{speedToIdx}}" bindchange="onSpeedToChange"><view class="picker-value">{{speedUnits[speedToIdx].name}}</view></picker></view>
+      </view>
+      <button class="calc-action-btn" style="background: #7eb8da;" bindtap="calcSpeed">转换</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+    </view>
+  </view>
+
+  <!-- 时间转换 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'time'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #3d405b;"><text class="tool-h-icon">⏰</text><text class="tool-h-title">时间转换</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">数值</text><input class="tool-input" type="digit" placeholder="输入数值" value="{{timeInput}}" bindinput="onTimeInput"/></view>
+      <view class="picker-row">
+        <view class="picker-wrap"><text class="picker-label">从</text><picker class="tool-picker" range="{{timeUnits}}" range-key="name" value="{{timeFromIdx}}" bindchange="onTimeFromChange"><view class="picker-value">{{timeUnits[timeFromIdx].name}}</view></picker></view>
+        <view class="swap-btn" bindtap="swapTime"><text class="swap-icon">⇄</text></view>
+        <view class="picker-wrap"><text class="picker-label">到</text><picker class="tool-picker" range="{{timeUnits}}" range-key="name" value="{{timeToIdx}}" bindchange="onTimeToChange"><view class="picker-value">{{timeUnits[timeToIdx].name}}</view></picker></view>
+      </view>
+      <button class="calc-action-btn" style="background: #3d405b;" bindtap="calcTime">转换</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+    </view>
+  </view>
+
+  <!-- 进制转换 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'base'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #81b29a;"><text class="tool-h-icon">🔢</text><text class="tool-h-title">进制转换</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">输入数值（自动识别各进制）</text><input class="tool-input" type="text" placeholder="输入数字" value="{{baseInput}}" bindinput="onBaseInput"/></view>
+      <view class="base-grid">
+        <view class="base-item"><text class="base-label">二进制 (BIN)</text><text class="base-value" selectable="true">{{baseBin}}</text></view>
+        <view class="base-item"><text class="base-label">八进制 (OCT)</text><text class="base-value" selectable="true">{{baseOct}}</text></view>
+        <view class="base-item"><text class="base-label">十进制 (DEC)</text><text class="base-value" selectable="true">{{baseDec}}</text></view>
+        <view class="base-item"><text class="base-label">十六进制 (HEX)</text><text class="base-value" selectable="true">{{baseHex}}</text></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 个税计算 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'tax'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #e07a5f;"><text class="tool-h-icon">💰</text><text class="tool-h-title">个税计算</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">月收入（元）</text><input class="tool-input" type="digit" placeholder="输入税前月收入" value="{{taxIncome}}" bindinput="onTaxIncomeInput"/></view>
+      <view class="input-group"><text class="input-label">五险一金（元/月）</text><input class="tool-input" type="digit" placeholder="输入五险一金" value="{{taxInsurance}}" bindinput="onTaxInsuranceInput"/></view>
+      <view class="input-group"><text class="input-label">专项附加扣除（元/月）</text><input class="tool-input" type="digit" placeholder="输入专项附加扣除" value="{{taxSpecial}}" bindinput="onTaxSpecialInput"/></view>
+      <button class="calc-action-btn" style="background: #e07a5f;" bindtap="calcTax">计算</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+      <view wx:if="{{taxBreakdown.length > 0}}" class="breakdown-list">
+        <view class="breakdown-title">计算明细</view>
+        <view class="breakdown-item" wx:for="{{taxBreakdown}}" wx:key="label"><text class="bd-label">{{item.label}}</text><text class="bd-value">{{item.value}}</text></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 房贷计算 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'mortgage'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #f2cc8f;"><text class="tool-h-icon">🏠</text><text class="tool-h-title">房贷计算</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">贷款总额（万元）</text><input class="tool-input" type="digit" placeholder="输入贷款总额" value="{{mortgageAmount}}" bindinput="onMortgageAmountInput"/></view>
+      <view class="input-group"><text class="input-label">贷款年限（年）</text><input class="tool-input" type="number" placeholder="输入年限" value="{{mortgageYears}}" bindinput="onMortgageYearsInput"/></view>
+      <view class="input-group"><text class="input-label">年利率（%）</text><input class="tool-input" type="digit" placeholder="如 3.1" value="{{mortgageRate}}" bindinput="onMortgageRateInput"/></view>
+      <view class="method-toggle">
+        <view class="method-item {{mortgageMethod === 'equal_payment' ? 'active' : ''}}" bindtap="switchMortgageMethod" data-method="equal_payment">等额本息</view>
+        <view class="method-item {{mortgageMethod === 'equal_principal' ? 'active' : ''}}" bindtap="switchMortgageMethod" data-method="equal_principal">等额本金</view>
+      </view>
+      <button class="calc-action-btn" style="background: #f2cc8f;" bindtap="calcMortgage">计算</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+      <view wx:if="{{mortgageSchedule.length > 0}}" class="schedule-table">
+        <view class="schedule-title">还款计划（前12期）</view>
+        <view class="schedule-header"><text class="sch-col">期数</text><text class="sch-col">月供</text><text class="sch-col">本金</text><text class="sch-col">利息</text></view>
+        <view class="schedule-row" wx:for="{{mortgageSchedule}}" wx:key="month"><text class="sch-col">{{item.month}}</text><text class="sch-col">{{item.payment}}</text><text class="sch-col">{{item.principal}}</text><text class="sch-col">{{item.interest}}</text></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 称呼计算 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'relation'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #7eb8da;"><text class="tool-h-icon">👨‍👩‍👧</text><text class="tool-h-title">称呼计算</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">输入亲属关系路径</text><input class="tool-input" type="text" placeholder="如：爸爸的妈妈" value="{{relationInput}}" bindinput="onRelationInput"/></view>
+      <button class="calc-action-btn" style="background: #7eb8da;" bindtap="calcRelation">查询</button>
+      <view wx:if="{{toolResult}}" class="result-card"><text class="result-value">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+      <view class="relation-hints">
+        <view class="hint-title">常见关系</view>
+        <view class="hint-tags">
+          <text class="hint-tag" bindtap="fillRelation" data-val="爸爸">爸爸</text>
+          <text class="hint-tag" bindtap="fillRelation" data-val="妈妈">妈妈</text>
+          <text class="hint-tag" bindtap="fillRelation" data-val="爷爷">爷爷</text>
+          <text class="hint-tag" bindtap="fillRelation" data-val="奶奶">奶奶</text>
+          <text class="hint-tag" bindtap="fillRelation" data-val="外公">外公</text>
+          <text class="hint-tag" bindtap="fillRelation" data-val="外婆">外婆</text>
+          <text class="hint-tag" bindtap="fillRelation" data-val="爸爸的爸爸">爸爸的爸爸</text>
+          <text class="hint-tag" bindtap="fillRelation" data-val="妈妈的妈妈">妈妈的妈妈</text>
+          <text class="hint-tag" bindtap="fillRelation" data-val="哥哥的妻子">哥哥的妻子</text>
+          <text class="hint-tag" bindtap="fillRelation" data-val="姐姐的老公">姐姐的老公</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 大写数字 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'uppercase'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #81b29a;"><text class="tool-h-icon">🔠</text><text class="tool-h-title">大写数字</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">输入数字金额</text><input class="tool-input" type="digit" placeholder="如：12345.67" value="{{uppercaseInput}}" bindinput="onUppercaseInput"/></view>
+      <button class="calc-action-btn" style="background: #81b29a;" bindtap="calcUppercase">转换</button>
+      <view wx:if="{{toolResult}}" class="result-card uppercase-result"><text class="result-value uppercase-text">{{toolResult}}</text><text class="result-desc">{{toolResultDesc}}</text></view>
+    </view>
+  </view>
+
+  <!-- BMI 计算 -->
+  <view wx:if="{{viewMode === 'tool' && activeTool === 'bmi'}}" class="tool-panel">
+    <view class="tool-header" style="border-color: #e07a5f;"><text class="tool-h-icon">💪</text><text class="tool-h-title">BMI 计算</text></view>
+    <view class="tool-body">
+      <view class="input-group"><text class="input-label">身高（厘米）</text><input class="tool-input" type="digit" placeholder="如：170" value="{{bmiHeight}}" bindinput="onBmiHeightInput"/></view>
+      <view class="input-group"><text class="input-label">体重（公斤）</text><input class="tool-input" type="digit" placeholder="如：65" value="{{bmiWeight}}" bindinput="onBmiWeightInput"/></view>
+      <button class="calc-action-btn" style="background: #e07a5f;" bindtap="calcBmi">计算</button>
+      <view wx:if="{{bmiResult}}" class="bmi-display">
+        <view class="bmi-circle" style="border-color: {{bmiColor}};"><text class="bmi-number" style="color: {{bmiColor}};">{{bmiResult}}</text><text class="bmi-label">BMI</text></view>
+        <view class="bmi-info"><text class="bmi-level" style="color: {{bmiColor}};">{{bmiLevel}}</text><text class="bmi-advice">{{bmiAdvice}}</text></view>
+        <view class="bmi-scale">
+          <view class="bmi-bar"><view class="bmi-marker" style="left: {{bmiPosition}}%; background: {{bmiColor}};"></view></view>
+          <view class="bmi-labels"><text>偏瘦</text><text>正常</text><text>偏胖</text><text>肥胖</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

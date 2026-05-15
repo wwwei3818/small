@@ -1,0 +1,83 @@
+<view class="container">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">‹</view>
+    <text class="title">🔢 幸运数</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <view class="content">
+    <view class="range-section">
+      <text class="section-title">选择数字范围</text>
+      <view class="range-options">
+        <view 
+          wx:for="{{rangeOptions}}" 
+          wx:key="label"
+          class="range-option {{!useCustomRange && selectedRange.label === item.label ? 'active' : ''}}"
+          bindtap="setRange"
+          data-index="{{index}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+
+      <view class="custom-toggle" bindtap="toggleCustomRange">
+        <view class="toggle-switch {{useCustomRange ? 'active' : ''}}"></view>
+        <text>使用自定义范围</text>
+      </view>
+
+      <view wx:if="{{useCustomRange}}" class="custom-inputs">
+        <input 
+          class="range-input" 
+          type="number"
+          placeholder="最小值" 
+          value="{{customMin}}"
+          bindinput="handleInput"
+          data-field="customMin"
+        />
+        <text class="range-separator">-</text>
+        <input 
+          class="range-input" 
+          type="number"
+          placeholder="最大值" 
+          value="{{customMax}}"
+          bindinput="handleInput"
+          data-field="customMax"
+        />
+      </view>
+    </view>
+
+    <view class="result-container">
+      <view class="result-circle">
+        <text class="result-value" wx:if="{{result !== null}}">{{result}}</text>
+        <text class="result-placeholder" wx:else>?</text>
+      </view>
+      <text class="result-range" wx:if="{{result !== null}}">
+        范围: {{resultRange}}
+      </text>
+    </view>
+
+    <view class="btn primary" bindtap="generateNumber" wx:if="{{!isGenerating}}">
+      🔢 生成幸运数
+    </view>
+    <view class="btn loading" wx:else>
+      <view class="loading-icon"></view>
+      生成中...
+    </view>
+
+    <view wx:if="{{history.length > 0}}" class="history-section">
+      <view class="history-header">
+        <text class="history-title">历史记录</text>
+        <view class="clear-btn" bindtap="clearHistory">清除</view>
+      </view>
+      <view class="history-list">
+        <view wx:for="{{history}}" wx:key="id" class="history-item">
+          <view class="history-number">{{item.number}}</view>
+          <view class="history-info">
+            <text class="history-range">{{item.range}}</text>
+            <text class="history-time">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

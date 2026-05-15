@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="header">
+    <text class="title">设置</text>
+  </view>
+
+  <view class="settings-list">
+    <view 
+      wx:for="{{settings}}" 
+      wx:key="id" 
+      class="setting-item"
+      bindtap="handleSetting"
+      data-id="{{item.id}}"
+    >
+      <view class="setting-icon">{{item.icon}}</view>
+      <view class="setting-content">
+        <text class="setting-title">{{item.title}}</text>
+        <text class="setting-desc">{{item.desc}}</text>
+      </view>
+      <view class="setting-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="version-section">
+    <view class="clear-btn" bindtap="clearData">
+      <text>清除数据</text>
+    </view>
+    <text class="version">版本号: {{version}}</text>
+  </view>
+</view>
